@@ -1,0 +1,62 @@
+data:
+  documents_path: data/squad_dev_contexts.txt
+  dataset_path: data/squad_dev.csv
+  chunk_strategy: recursive   # fixed | recursive
+  chunk_size: 180
+  chunk_overlap: 40
+  contextual_chunking: false          # NEW: prepend LLM-generated context summary to each chunk
+
+embedding:
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  allow_download: false
+  fallback_dim: 384
+
+retrieval:
+  method: hybrid        # bm25 | dense | hybrid
+  vector_db: faiss      # chroma | faiss | memory
+  vector_db_path: .chroma_squad_v2
+  top_k: 5
+  hybrid_dense_weight: 0.6
+  rerank: false               # enable re-ranking after retrieval
+  rerank_top_n: 3             # how many chunks to keep after re-ranking
+  rerank_method: cosine        # cosine | mmr | cross_encoder (NEW)
+  rerank_mmr: false           # legacy toggle — use rerank_method instead
+  rerank_mmr_lambda: 0.5      # 1.0 = pure relevance, 0.0 = pure diversity
+  cross_encoder_model: cross-encoder/ms-marco-MiniLM-L-6-v2  # NEW: model for cross-encoder reranking
+  hyde: false                  # NEW: enable HyDE (Hypothetical Document Embeddings)
+  hyde_mode: auto               # NEW: standard | multi_perspective | reverse | auto
+  hyde_num_perspectives: 3      # NEW: how many perspectives for multi-perspective HyDE
+  reverse_hyde: false            # NEW: generate synthetic queries per chunk at index time
+  reverse_hyde_num_queries: 3    # NEW: how many queries to generate per chunk
+
+generation:
+  provider: ollama      # ollama | local | openai
+  ollama_model: llama3.2:latest
+  ollama_host: http://127.0.0.1:11434
+  request_timeout_sec: 60
+  local_model_name: google/flan-t5-small
+  openai_model: gpt-4o-mini
+  max_new_tokens: 180
+  temperature: 0.1
+
+trust:
+  response_mode: adaptive   # generative | extractive | adaptive
+  chat_mode: auto           # rag_only | llm_only | auto
+  alpha: 0.55
+  beta: 0.45
+  threshold: 0.65
+  llm_fallback_threshold: 0.45
+  hallucination_threshold: 0.38
+  query_context_threshold: 0.50  # min cosine(query, context) before flagging low relevance
+  enable_llm_judge: false
+  enable_nli: false               # NEW: NLI entailment-based faithfulness check
+  nli_model: cross-encoder/nli-deberta-v3-xsmall  # NEW: NLI model for hallucination detection
+  enable_self_correction: false   # NEW: re-prompt LLM to fix hallucinated answers
+  max_corrections: 1              # NEW: max self-correction retries
+
+experiments:
+  output_dir: results
+  #eval_limit: 30
+  retrieval_methods: [hybrid]
+  vector_dbs: [faiss]
+  response_modes: [adaptive]

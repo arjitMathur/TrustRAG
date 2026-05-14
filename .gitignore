@@ -1,0 +1,48 @@
+# ─── Python ──────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ─── Virtual environment & Secrets ────────────────────────
+.venv/
+venv/
+ENV/
+.env
+.env.*
+
+# ─── Model weights & caches (too large for Git) ────────
+.hf_cache/
+.ollama_models/
+ollama_app/
+
+# ─── ChromaDB runtime data ──────────────────────────────
+.chroma_squad_v2/
+.chroma_trustrag/
+
+# ─── Large dataset files (see data/README.md) ──────────
+data/SQuAD-v1.1.csv
+data/dev-v1.1.json
+data/squad_dev.csv
+data/squad_dev_contexts.txt
+
+# ─── Test / IDE caches ──────────────────────────────────
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+
+# ─── IDE ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ─── OS files ────────────────────────────────────────────
+Thumbs.db
+.DS_Store
+desktop.ini

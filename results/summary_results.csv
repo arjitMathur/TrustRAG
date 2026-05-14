@@ -1,0 +1,2 @@
+retrieval_method,vector_db,configured_response_mode,trust_layer_enabled,precision_at_k,recall_at_k,ndcg,answer_relevance,faithfulness,hallucination_rate,exact_match,f1,build_latency_sec,query_latency_sec
+hybrid,chroma,adaptive,True,0.3333333333333333,1.0,0.9051549589285763,0.2078089243421952,0.6406972189744313,0.06666666666666667,0.0,0.030834795176809614,101.59677360000205,17.644141509999947

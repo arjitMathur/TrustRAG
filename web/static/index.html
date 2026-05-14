@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TrustRAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="query-panel">
+          <header class="topbar">
+            <div>
+              <h1>TrustRAG</h1>
+              <p>Ask grounded questions over your documents.</p>
+            </div>
+            <div id="status" class="status">Ready</div>
+          </header>
+
+          <form id="ask-form" class="ask-form">
+            <label for="question">Question</label>
+            <textarea id="question" name="question" rows="5" placeholder="Ask something about the loaded documents...">How does TrustRAG decide between generative and extractive answers?</textarea>
+
+            <div class="controls">
+              <label class="check-control">
+                <input id="embedding_allow_download" type="checkbox" checked />
+                <span>Download embedding model if missing</span>
+              </label>
+
+              <label class="check-control">
+                <input id="rerank" type="checkbox" checked />
+                <span>Enable re-ranking</span>
+              </label>
+
+              <label>
+                Rerank Method
+                <select id="rerank_method">
+                  <option value="cosine">Cosine</option>
+                  <option value="mmr">MMR</option>
+                  <option value="cross_encoder" selected>Cross-Encoder (N1)</option>
+                </select>
+              </label>
+
+              <label>
+                HyDE Mode (N2)
+                <select id="hyde_mode">
+                  <option value="off">Off</option>
+                  <option value="auto" selected>Auto (Latency-Aware)</option>
+                  <option value="standard">Standard HyDE</option>
+                  <option value="multi_perspective">Multi-Perspective</option>
+                  <option value="reverse">Reverse Only (Doc2Query)</option>
+                </select>
+              </label>
+
+              <label class="check-control">
+                <input id="enable_nli" type="checkbox" checked />
+                <span>Enable NLI Faithfulness (N3)</span>
+              </label>
+
+              <label class="check-control">
+                <input id="enable_self_correction" type="checkbox" checked />
+                <span>Enable LLM Self-Correction (N4)</span>
+              </label>
+
+              <label>
+                Chunk Strategy
+                <select id="chunk_strategy">
+                  <option value="recursive" selected>Recursive</option>
+                  <option value="fixed">Fixed</option>
+                </select>
+              </label>
+
+              <label>
+                Chat Mode
+                <select id="chat_mode">
+                  <option value="auto" selected>Auto Select</option>
+                  <option value="rag_only">RAG Only</option>
+                  <option value="llm_only">LLM Only</option>
+                </select>
+              </label>
+
+              <label>
+                Retrieval
+                <select id="retrieval_method">
+                  <option value="hybrid" selected>Hybrid</option>
+                  <option value="dense">Dense</option>
+                  <option value="bm25">BM25</option>
+                </select>
+              </label>
+
+              <label>
+                Vector DB
+                <select id="vector_db">
+                  <option value="chroma" selected>Chroma</option>
+                  <option value="faiss">FAISS</option>
+                  <option value="memory">Memory</option>
+                </select>
+              </label>
+
+              <label>
+                Response
+                <select id="response_mode">
+                  <option value="adaptive" selected>Adaptive</option>
+                  <option value="generative">Generative</option>
+                  <option value="extractive">Extractive</option>
+                </select>
+              </label>
+
+              <label>
+                Provider
+                <select id="provider">
+                  <option value="ollama" selected>Ollama</option>
+                  <option value="local">Local HF</option>
+                  <option value="openai">OpenAI</option>
+                </select>
+              </label>
+
+              <label>
+                Ollama Model
+                <input id="ollama_model" type="text" value="llama3.2" />
+              </label>
+
+              <label>
+                Top K
+                <input id="top_k" type="number" min="1" max="10" value="3" />
+              </label>
+
+              <label>
+                Trust Threshold
+                <input id="threshold" type="number" min="0" max="1" step="0.01" value="0.52" />
+              </label>
+            </div>
+
+            <div class="actions">
+              <button id="submit" type="submit">Ask</button>
+              <button id="reload" type="button" class="secondary">Reload Documents</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="result-panel">
+          <section class="answer-block">
+            <div class="answer-head">
+              <h2>Answer</h2>
+              <span id="mode-pill" class="pill">auto</span>
+            </div>
+            <p id="answer" class="answer-text">Your answer will appear here.</p>
+          </section>
+
+          <section class="metrics-grid">
+            <div>
+              <span>Source</span>
+              <strong id="answer_source">-</strong>
+            </div>
+            <div>
+              <span>Confidence</span>
+              <strong id="confidence">-</strong>
+            </div>
+            <div>
+              <span>Retrieval Sim</span>
+              <strong id="retrieval_similarity">-</strong>
+            </div>
+            <div>
+              <span>Answer Sim</span>
+              <strong id="answer_similarity">-</strong>
+            </div>
+            <div>
+              <span>Query-Context Sim</span>
+              <strong id="query_context_sim">-</strong>
+            </div>
+            <div>
+              <span>Hallucination</span>
+              <strong id="hallucination_flag">-</strong>
+            </div>
+            <div class="verdict-tile">
+              <span>Retrieval Verdict</span>
+              <strong id="retrieval_verdict">-</strong>
+            </div>
+          </section>
+
+          <section>
+            <h2>Evidence</h2>
+            <div id="evidence" class="evidence-list"></div>
+          </section>
+
+          <section>
+            <h2>Runtime</h2>
+            <div id="diagnostics" class="diagnostics"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,4 @@
+config,chunk_strategy,rerank,num_chunks,hit_at_3,mean_similarity,chunk_time_sec
+fixed,fixed,False,19,1.0,0.7285,0.002
+recursive,recursive,False,19,1.0,0.7022,0.0041
+recursive+rerank,recursive,True,19,1.0,0.3625,0.0046

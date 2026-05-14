@@ -1,0 +1,16 @@
+.venv/
+.hf_cache/
+.ollama_models/
+ollama_app/
+.chroma_squad_v2/
+.chroma_trustrag/
+__pycache__/
+.pytest_cache/
+.git/
+.gitignore
+*.md
+results/
+experiments/
+tests/
+data/SQuAD-v1.1.csv
+data/dev-v1.1.json

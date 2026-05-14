@@ -1,0 +1,4 @@
+Method,Recall@3,Recall@5,Recall@10
+bm25,0.785,0.885,0.93
+dense,0.81,0.875,0.975
+hybrid,0.885,0.945,0.985
